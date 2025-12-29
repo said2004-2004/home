@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* خلفية عامة + فونت */
+body {
+  @apply bg-neutral-100 font-sans;
+}
+
+/* سكرول بار بسيط */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #9ca3af;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: #e5e7eb;
+}
+
+
+  /* ✅ طباعة الفاتورة فقط */
+@media print {
+  body.print-invoice-only * {
+    visibility: hidden !important;
+  }
+
+  body.print-invoice-only #invoice-sheet,
+  body.print-invoice-only #invoice-sheet * {
+    visibility: visible !important;
+  }
+
+  body.print-invoice-only #invoice-sheet {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* تحسينات للطباعة */
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}
